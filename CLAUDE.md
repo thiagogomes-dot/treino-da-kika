@@ -85,3 +85,11 @@ O plano fica na constante `PLAN` de `index.html` (um objeto por dia, com a lista
   {date, day}`, vale só no dia). Lista mostra primeiro os treinos não feitos nesta semana. Em outro dia da barra:
   "Fazer este treino hoje". `swapBar(day)` fica no topo do treino.
 - Na barra da semana o treino fica marcado **no dia em que foi feito** (com a cor do treino feito); o dia trocado fica em branco (pedido do Thiago). `weekDone` só serve para a lista de troca ("não feito nesta semana").
+
+## Tela do treino: lista compacta + painel (2026-11-26)
+- Igual ao Treino TH (escolha do Thiago, opção 2), nas cores dela: cada exercício é uma linha `.exr` com o número num quadrado verde-menta,
+  nome, séries e bolinhas. Tocar abre o painel de baixo `.exs` (fundo #fbfdfc / #142824 no escuro) com tudo do exercício e Anterior/Próximo.
+- `S.open[dia]` é o exercício do painel; não abre sozinho. Concluir a última série passa para o próximo. Cronômetro sobe para o topo com o painel aberto.
+- GIFs de execução (pedido do Thiago, 2026-11-26): `GIFS` em index.html, ExerciseDB grátis (modelo masculino), 23 de 26 conferidos
+  quadro a quadro. Sem GIF: band walk, bird-dog, clamshell (ficam com o YouTube). O leg press 90° usa o GIF do leg press 45° (o banco não tem o de 90°).
+  Miniatura na linha, GIF no painel (toque amplia). SW guarda em `kika-gifs` (nome sem o prefixo `treino-kika-`, senão o activate apaga).

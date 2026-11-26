@@ -1,4 +1,4 @@
-const CACHE = 'treino-kika-v9';
+const CACHE = 'treino-kika-v11';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png'];
 const ICON = 'icons/icon-192.png', BADGE = 'icons/badge-96.png';
 
@@ -16,6 +16,9 @@ self.addEventListener('fetch', e => {
     // rede primeiro (pega atualizações), cache se offline
     e.respondWith(fetch(r).then(res => { if(res.ok){ const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); } return res; })
       .catch(() => caches.match(r, { ignoreSearch:true }).then(m => m || caches.match('index.html'))));
+  } else if(u.host === 'static.exercisedb.dev'){
+    // GIFs de execução: cache próprio, que não some quando a versão do app muda
+    e.respondWith(caches.open('kika-gifs').then(k => k.match(r).then(m => m || fetch(r).then(res => { if(res.ok || res.type === 'opaque') k.put(r, res.clone()); return res; }))));
   } else if(/fonts\.(googleapis|gstatic)\.com/.test(u.host)){
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); return res; })));
   }
